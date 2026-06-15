@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      relativeToChangelogFile: true
+      file: changesets/0000-create-order-schema.yaml
+  - include:
+      relativeToChangelogFile: true
+      file: changesets/0001-create-order-item-schema.yaml

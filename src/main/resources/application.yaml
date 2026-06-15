@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /vexi
+
+spring:
+  application:
+    name: parnas_microservice
+
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    url: ${DB_URL}
+
+  liquibase:
+    enabled: true
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
+    url: ${DB_URL}
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+app:
+  rabbitmq:
+    exchange: order.exchange
+    queue: order.created.queue
+    routing-key: order.created

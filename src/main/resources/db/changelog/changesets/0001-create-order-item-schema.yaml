@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: vexi
+      changes:
+        - sqlFile:
+            path: /db/changelog/native/order-item-schema.sql
